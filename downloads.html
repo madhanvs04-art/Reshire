@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Resumes - RESHIRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        'brand-maroon': '#5A0B00',
+                        'brand-deep-red': '#A61C00',
+                        'brand-brown-red': '#7A1A0C',
+                        'brand-dark-text': '#111111',
+                        'brand-accent-red': '#C62828',
+                        'brand-light-gray': '#F5F5F5',
+                        'brand-border-gray': '#E5E7EB',
+                        'brand-maroon-hover': '#8B1E10',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-gray-100">
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 sidebar-gradient text-white transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-50">
+        <div class="p-6 border-b border-red-900/30">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-r from-brand-maroon to-brand-deep-red rounded-lg flex items-center justify-center"><i class="fas fa-search text-white text-lg"></i></div>
+                <span class="text-xl font-bold">RESHIRE</span>
+            </div>
+        </div>
+        <nav class="p-4 space-y-2">
+            <a href="dashboard.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-home w-5"></i><span>Dashboard</span></a>
+            <a href="#" class="sidebar-link active flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-search w-5"></i><span>Search Resumes</span></a>
+            <a href="#" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-bookmark w-5"></i><span>Saved Resumes</span></a>
+            <a href="dashboard/pricing.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-credit-card w-5"></i><span>Subscription</span></a>
+            <a href="#" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-cog w-5"></i><span>Settings</span></a>
+        </nav>
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-red-900/30">
+            <button onclick="logout()" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-red-600 transition w-full text-left"><i class="fas fa-sign-out-alt w-5"></i><span>Logout</span></button>
+        </div>
+    </aside>
+
+    <div class="md:ml-64 flex flex-col min-h-screen">
+        <header class="bg-white shadow-sm sticky top-0 z-40">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSidebar()" class="md:hidden text-brand-dark-text"><i class="fas fa-bars text-xl"></i></button>
+                    <h1 class="text-2xl font-bold text-brand-dark-text">Resume Search</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-600 hover:text-brand-maroon"><i class="fas fa-bell text-xl"></i><span class="absolute top-0 right-0 w-2 h-2 bg-brand-accent-red rounded-full"></span></button>
+                    <div class="flex items-center space-x-3 cursor-pointer">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" class="w-10 h-10 rounded-full border-2 border-brand-maroon">
+                        <div class="hidden md:block"><div class="font-semibold text-brand-dark-text">John Doe</div><div class="text-sm text-gray-500">HR Manager</div></div>
+                        <i class="fas fa-chevron-down text-gray-500 text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6">
+            <!-- Filter Section -->
+            <div class="bg-white rounded-xl shadow-md p-6 mb-8 border border-brand-border-gray">
+                <div class="grid md:grid-cols-4 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Skills</label>
+                        <input type="text" id="filterSkills" placeholder="e.g. Python, React" class="w-full px-4 py-2 border border-brand-border-gray rounded-lg focus:ring-2 focus:ring-brand-maroon">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Experience</label>
+                        <select id="filterExperience" class="w-full px-4 py-2 border border-brand-border-gray rounded-lg focus:ring-2 focus:ring-brand-maroon">
+                            <option value="">Any</option>
+                            <option value="0-2">0-2 years</option>
+                            <option value="2-5">2-5 years</option>
+                            <option value="5-10">5-10 years</option>
+                            <option value="10+">10+ years</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                        <input type="text" id="filterLocation" placeholder="City or Remote" class="w-full px-4 py-2 border border-brand-border-gray rounded-lg focus:ring-2 focus:ring-brand-maroon">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+                        <input type="text" id="filterRole" placeholder="e.g. Fullstack Developer" class="w-full px-4 py-2 border border-brand-border-gray rounded-lg focus:ring-2 focus:ring-brand-maroon">
+                    </div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <button onclick="clearFilters()" class="text-brand-deep-red hover:underline text-sm"><i class="fas fa-times mr-2"></i>Clear Filters</button>
+                    <div class="flex items-center space-x-3">
+                        <label class="text-sm text-gray-600">Sort by:</label>
+                        <select id="sortBy" onchange="loadCandidates()" class="px-4 py-2 border border-brand-border-gray rounded-lg focus:ring-2 focus:ring-brand-maroon">
+                            <option value="match_desc">Match Score (High to Low)</option>
+                            <option value="experience_desc">Experience (High to Low)</option>
+                            <option value="recent">Most Recent</option>
+                        </select>
+                        <button onclick="applyFilters()" class="btn-primary px-6 py-2 rounded-lg text-white font-semibold">Apply Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Info -->
+            <div class="flex items-center justify-between mb-6">
+                <p class="text-gray-600"><span id="resultsCount" class="font-bold text-brand-dark-text">0</span> resumes found</p>
+            </div>
+
+            <!-- Candidates Grid -->
+            <div id="candidatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Resume cards will be loaded here -->
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="flex items-center justify-center space-x-2 mt-12 hidden"></div>
+        </main>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden md:hidden"></div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="assets/js/dashboard.js"></script>
+    <script>
+        // Mock candidate data with Indian names for realistic demo
+        const mockCandidates = [
+            { id: 1, name: 'Rahul Sharma', email: 'rahul.s@email.com', role: 'Fullstack Developer', experience: 5, location: 'Bangalore', skills: ['React', 'Node.js', 'Python'], education: 'B.Tech', matchScore: 95, appliedDate: '2024-01-15', resumeUrl: '#', lastCompany: 'Infosys' },
+            { id: 2, name: 'Priya Patel', email: 'priya.p@email.com', role: 'Data Scientist', experience: 4, location: 'Mumbai', skills: ['Python', 'ML', 'TensorFlow'], education: 'M.Tech', matchScore: 92, appliedDate: '2024-01-14', resumeUrl: '#', lastCompany: 'TCS' },
+            { id: 3, name: 'Amit Kumar', email: 'amit.k@email.com', role: 'Backend Developer', experience: 3, location: 'Delhi NCR', skills: ['Java', 'Spring Boot', 'MySQL'], education: 'B.E.', matchScore: 88, appliedDate: '2024-01-13', resumeUrl: '#', lastCompany: 'Wipro' },
+            { id: 4, name: 'Sneha Reddy', email: 'sneha.r@email.com', role: 'Frontend Developer', experience: 2, location: 'Hyderabad', skills: ['React', 'TypeScript', 'Tailwind'], education: 'B.Tech', matchScore: 85, appliedDate: '2024-01-12', resumeUrl: '#', lastCompany: 'Tech Mahindra' },
+            { id: 5, name: 'Vikash Singh', email: 'vikash.s@email.com', role: 'DevOps Engineer', experience: 6, location: 'Pune', skills: ['AWS', 'Docker', 'Kubernetes'], education: 'B.Tech', matchScore: 90, appliedDate: '2024-01-11', resumeUrl: '#', lastCompany: 'Cognizant' },
+            { id: 6, name: 'Anjali Gupta', email: 'anjali.g@email.com', role: 'Product Manager', experience: 7, location: 'Mumbai', skills: ['Agile', 'JIRA', 'Strategy'], education: 'MBA', matchScore: 87, appliedDate: '2024-01-10', resumeUrl: '#', lastCompany: 'Amazon' },
+            { id: 7, name: 'Rajesh Khanna', email: 'rajesh.k@email.com', role: 'Fullstack Developer', experience: 8, location: 'Bangalore', skills: ['Angular', '.NET', 'Azure'], education: 'B.Tech', matchScore: 93, appliedDate: '2024-01-09', resumeUrl: '#', lastCompany: 'Accenture' },
+            { id: 8, name: 'Meera Shah', email: 'meera.s@email.com', role: 'UI/UX Designer', experience: 3, location: 'Ahmedabad', skills: ['Figma', 'Adobe XD', 'User Research'], education: 'B.Des', matchScore: 82, appliedDate: '2024-01-08', resumeUrl: '#', lastCompany: 'Byju' },
+            { id: 9, name: 'Suresh Iyer', email: 'suresh.i@email.com', role: 'Data Engineer', experience: 5, location: 'Chennai', skills: ['Spark', 'Hadoop', 'SQL'], education: 'M.Sc', matchScore: 89, appliedDate: '2024-01-07', resumeUrl: '#', lastCompany: 'HCL' },
+            { id: 10, name: 'Kavita Nair', email: 'kavita.n@email.com', role: 'QA Engineer', experience: 4, location: 'Kochi', skills: ['Selenium', 'TestNG', 'Jenkins'], education: 'B.Tech', matchScore: 84, appliedDate: '2024-01-06', resumeUrl: '#', lastCompany: 'L&T' },
+            { id: 11, name: 'Deepak Verma', email: 'deepak.v@email.com', role: 'Mobile Developer', experience: 5, location: 'Noida', skills: ['React Native', 'Flutter', 'iOS'], education: 'B.Tech', matchScore: 91, appliedDate: '2024-01-05', resumeUrl: '#', lastCompany: 'Paytm' },
+            { id: 12, name: 'Neha Joshi', email: 'neha.j@email.com', role: 'ML Engineer', experience: 4, location: 'Pune', skills: ['Python', 'PyTorch', 'NLP'], education: 'M.Tech', matchScore: 94, appliedDate: '2024-01-04', resumeUrl: '#', lastCompany: 'Microsoft' }
+        ];
+
+        let filteredCandidates = [...mockCandidates];
+
+        function loadCandidates() {
+            const container = document.getElementById('candidatesGrid');
+            container.innerHTML = '';
+
+            filteredCandidates.forEach(candidate => {
+                const matchClass = candidate.matchScore >= 90 ? 'match-high' : candidate.matchScore >= 80 ? 'match-med' : 'match-low';
+                const card = document.createElement('div');
+                card.className = 'candidate-card bg-white';
+                card.innerHTML = `
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://randomuser.me/api/portraits/${candidate.gender || 'men'}/${candidate.id % 70}.jpg" alt="${candidate.name}" class="w-12 h-12 rounded-full border-2 border-brand-maroon">
+                                <div>
+                                    <h3 class="font-bold text-brand-dark-text">${candidate.name}</h3>
+                                    <p class="text-sm text-gray-500">${candidate.role}</p>
+                                </div>
+                            </div>
+                            <div class="match-badge ${matchClass === 'match-high' ? 'bg-green-500' : matchClass === 'match-med' ? 'bg-yellow-500' : 'bg-red-500'}">
+                                ${candidate.matchScore}%
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 mb-4">
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-briefcase w-5 text-brand-maroon"></i>
+                                <span>${candidate.experience}+ years at ${candidate.lastCompany}</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-map-marker-alt w-5 text-brand-maroon"></i>
+                                <span>${candidate.location}</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-graduation-cap w-5 text-brand-maroon"></i>
+                                <span>${candidate.education}</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <p class="text-sm font-medium text-gray-700 mb-2">Skills</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${candidate.skills.map(skill => `<span class="px-3 py-1 bg-brand-light-gray text-brand-dark-text rounded-full text-xs font-medium">${skill}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-2">
+                            <a href="${candidate.resumeUrl}" onclick="downloadResume(${candidate.id}, event)" class="flex-1 btn-primary py-2 rounded-lg text-white text-center font-semibold text-sm">
+                                <i class="fas fa-download mr-2"></i>Download Resume
+                            </a>
+                            <button onclick="saveCandidate(${candidate.id})" class="px-4 py-2 border border-brand-border-gray rounded-lg hover:bg-brand-light-gray transition" title="Save">
+                                <i class="fas fa-bookmark text-brand-maroon"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('resultsCount').textContent = filteredCandidates.length;
+        }
+
+        function applyFilters() {
+            const skills = document.getElementById('filterSkills').value.toLowerCase();
+            const experience = document.getElementById('filterExperience').value;
+            const location = document.getElementById('filterLocation').value.toLowerCase();
+            const role = document.getElementById('filterRole').value.toLowerCase();
+
+            filteredCandidates = mockCandidates.filter(c => {
+                const matchSkills = !skills || c.skills.some(s => s.toLowerCase().includes(skills));
+                let matchExp = true;
+                if (experience) {
+                    if (experience === '0-2') matchExp = c.experience <= 2;
+                    else if (experience === '2-5') matchExp = c.experience >= 2 && c.experience <= 5;
+                    else if (experience === '5-10') matchExp = c.experience >= 5 && c.experience <= 10;
+                    else if (experience === '10+') matchExp = c.experience >= 10;
+                }
+                const matchLocation = !location || c.location.toLowerCase().includes(location);
+                const matchRole = !role || c.role.toLowerCase().includes(role);
+                return matchSkills && matchExp && matchLocation && matchRole;
+            });
+
+            loadCandidates();
+        }
+
+        function clearFilters() {
+            document.getElementById('filterSkills').value = '';
+            document.getElementById('filterExperience').value = '';
+            document.getElementById('filterLocation').value = '';
+            document.getElementById('filterRole').value = '';
+            filteredCandidates = [...mockCandidates];
+            loadCandidates();
+        }
+
+        function downloadResume(id, event) {
+            event.preventDefault();
+            showToast('Resume downloaded successfully!', 'success');
+        }
+
+        function saveCandidate(id) {
+            showToast('Candidate saved to shortlist!', 'success');
+        }
+
+        function showToast(message, type) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type === 'error' ? 'toast-error' : 'toast-success'}`;
+            toast.innerHTML = `<div class="flex items-center"><i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'} mr-3"></i><span>${message}</span></div>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function logout() {
+            showToast('Logged out successfully', 'success');
+            setTimeout(() => window.location.href = 'index.html', 1500);
+        }
+
+        function initSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (!sidebar || !overlay) return;
+
+            overlay.addEventListener('click', function() {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            });
+
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && href.includes(currentPage)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initSidebar();
+            loadCandidates();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESHIRE - AI-Powered Resume Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        'brand-maroon': '#5A0B00',
+                        'brand-deep-red': '#A61C00',
+                        'brand-brown-red': '#7A1A0C',
+                        'brand-dark-text': '#111111',
+                        'brand-accent-red': '#C62828',
+                        'brand-light-gray': '#F5F5F5',
+                        'brand-border-gray': '#E5E7EB',
+                        'brand-maroon-hover': '#8B1E10',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>.hero-pattern{background-image:radial-gradient(rgba(166,28,0,0.1)1px,transparent 1px);background-size:30px 30px}</style>
+</head>
+<body class="bg-white">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-border-gray">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-brand-maroon to-brand-deep-red rounded-lg flex items-center justify-center">
+                        <i class="fas fa-search text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-brand-dark-text">RESHIRE</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-600 hover:text-brand-maroon font-medium transition">Features</a>
+                    <a href="#pricing" class="text-gray-600 hover:text-brand-maroon font-medium transition">Pricing</a>
+                    <a href="#faq" class="text-gray-600 hover:text-brand-maroon font-medium transition">FAQ</a>
+                    <a href="auth/login.html" class="text-brand-maroon font-semibold hover:text-brand-deep-red transition">Sign In</a>
+                    <a href="auth/register.html" class="btn-primary px-6 py-2.5 rounded-xl text-white font-semibold">Get Started</a>
+                </div>
+                <button onclick="toggleMobileMenu()" class="md:hidden text-brand-dark-text">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-brand-border-gray">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#features" class="block text-gray-600 hover:text-brand-maroon font-medium">Features</a>
+                <a href="#pricing" class="block text-gray-600 hover:text-brand-maroon font-medium">Pricing</a>
+                <a href="#faq" class="block text-gray-600 hover:text-brand-maroon font-medium">FAQ</a>
+                <a href="auth/login.html" class="block text-brand-maroon font-semibold">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-20 px-6 hero-pattern">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-block px-4 py-2 bg-red-50 border border-red-100 rounded-full text-brand-deep-red text-sm font-semibold mb-6">
+                <i class="fas fa-sparkles mr-2"></i>AI-Powered Resume Search Platform
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-brand-dark-text mb-6 leading-tight">
+                Find the Perfect Candidate
+                <span class="gradient-text">Instantly</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+                Search through thousands of resumes with AI precision. Match skills, experience, and cultural fit in seconds.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#pricing" class="btn-primary px-8 py-4 rounded-xl text-lg font-semibold">
+                    View Pricing Plans
+                </a>
+                <a href="#features" class="px-8 py-4 rounded-xl text-lg font-semibold border-2 border-brand-maroon text-brand-maroon hover:bg-brand-maroon hover:text-white transition">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-gradient-to-r from-brand-maroon to-brand-deep-red text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold mb-2">50K+</div>
+                    <div class="text-red-200">Resumes in Database</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">95%</div>
+                    <div class="text-red-200">Match Accuracy</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">10K+</div>
+                    <div class="text-red-200">Companies Trust Us</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">24/7</div>
+                    <div class="text-red-200">Availability</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-24 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-brand-dark-text mb-4">Why Choose RESHIRE?</h2>
+                <p class="text-xl text-gray-600">Powerful features to streamline your hiring process</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="feature-card">
+                    <div class="feature-icon-box w-16 h-16 mb-6">
+                        <i class="fas fa-brain text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-dark-text">AI-Powered Matching</h3>
+                    <p class="text-gray-600">Our advanced AI analyzes resumes and job descriptions to find the perfect match based on skills, experience, and cultural fit.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-box w-16 h-16 mb-6">
+                        <i class="fas fa-bolt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-dark-text">Instant Search</h3>
+                    <p class="text-gray-600">Get results in seconds, not hours. Filter by skills, location, experience, education, and more with real-time search.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-box w-16 h-16 mb-6">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-dark-text">Verified Resumes</h3>
+                    <p class="text-gray-600">All resumes are verified for authenticity. Access complete candidate profiles with work history and references.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-brand-dark-text mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-xl text-gray-600">Choose the plan that fits your hiring needs</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="plan-card p-8 relative">
+                    <h3 class="text-2xl font-bold mb-2 text-brand-dark-text">Starter</h3>
+                    <p class="text-gray-600 mb-6">For early-stage startups</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-brand-maroon">₹2,999</span>
+                        <span class="text-gray-600">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start"><i class="fas fa-check text-brand-maroon mr-3 mt-1"></i><span>100 resume searches/month</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-maroon mr-3 mt-1"></i><span>Basic AI matching</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-maroon mr-3 mt-1"></i><span>Email support</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-maroon mr-3 mt-1"></i><span>5 saved candidates</span></li>
+                    </ul>
+                    <a href="payment.html?plan=starter" class="block w-full text-center border-2 border-brand-maroon text-brand-maroon py-3 rounded-xl font-semibold hover:bg-brand-maroon hover:text-white transition">Choose Plan</a>
+                </div>
+
+                <div class="plan-card featured p-8 transform scale-105 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brand-deep-red text-white px-6 py-2 rounded-full text-sm font-bold">MOST POPULAR</div>
+                    <h3 class="text-2xl font-bold mb-2 text-brand-dark-text">Pro</h3>
+                    <p class="text-gray-600 mb-6">For growing teams</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-brand-deep-red">₹7,999</span>
+                        <span class="text-gray-600">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start"><i class="fas fa-check text-brand-deep-red mr-3 mt-1"></i><span>Unlimited searches</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-deep-red mr-3 mt-1"></i><span>Advanced AI matching</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-deep-red mr-3 mt-1"></i><span>Voice search</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-deep-red mr-3 mt-1"></i><span>Priority support</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-deep-red mr-3 mt-1"></i><span>500 saved candidates</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-deep-red mr-3 mt-1"></i><span>Analytics dashboard</span></li>
+                    </ul>
+                    <a href="payment.html?plan=pro" class="block w-full gradient-bg text-white text-center py-3 rounded-xl font-semibold hover:opacity-90 transition">Choose Plan</a>
+                </div>
+
+                <div class="plan-card p-8 relative">
+                    <h3 class="text-2xl font-bold mb-2 text-brand-dark-text">Enterprise</h3>
+                    <p class="text-gray-600 mb-6">For large organizations</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-brand-maroon">₹24,999</span>
+                        <span class="text-gray-600">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start"><i class="fas fa-check text-brand-maroon mr-3 mt-1"></i><span>Everything in Pro</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-maroon mr-3 mt-1"></i><span>Custom integrations</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-maroon mr-3 mt-1"></i><span>Dedicated account manager</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-maroon mr-3 mt-1"></i><span>Unlimited everything</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-maroon mr-3 mt-1"></i><span>On-premise deployment</span></li>
+                    </ul>
+                    <a href="payment.html?plan=enterprise" class="block w-full text-center border-2 border-brand-maroon text-brand-maroon py-3 rounded-xl font-semibold hover:bg-brand-maroon hover:text-white transition">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 px-6 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-brand-dark-text mb-4">Frequently Asked Questions</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="card p-6">
+                    <h3 class="text-lg font-bold mb-2 text-brand-dark-text">Can I cancel my subscription anytime?</h3>
+                    <p class="text-gray-600">Yes, you can cancel your subscription at any time. Your access will continue until the end of your billing period.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="text-lg font-bold mb-2 text-brand-dark-text">How do I download resumes?</h3>
+                    <p class="text-gray-600">Once you subscribe, you can download unlimited resumes in PDF, DOC, or TXT formats directly from the search results.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="text-lg font-bold mb-2 text-brand-dark-text">Is there a free trial?</h3>
+                    <p class="text-gray-600">Yes! We offer a 7-day free trial with limited searches so you can experience the platform before committing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark-text text-white py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-brand-maroon to-brand-deep-red rounded-lg flex items-center justify-center">
+                            <i class="fas fa-search text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold">RESHIRE</span>
+                    </div>
+                    <p class="text-gray-400">AI-powered resume search platform transforming how companies hire top talent.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Features</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition">API</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">About</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 RESHIRE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

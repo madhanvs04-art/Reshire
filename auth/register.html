@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - RESHIRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        'brand-maroon': '#5A0B00',
+                        'brand-deep-red': '#A61C00',
+                        'brand-brown-red': '#7A1A0C',
+                        'brand-dark-text': '#111111',
+                        'brand-accent-red': '#C62828',
+                        'brand-light-gray': '#F5F5F5',
+                        'brand-border-gray': '#E5E7EB',
+                        'brand-maroon-hover': '#8B1E10',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #5A0B00 0%, #A61C00 100%); }
+        .gradient-text {
+            background: linear-gradient(135deg, #5A0B00 0%, #A61C00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .password-toggle { cursor: pointer; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); }
+        .floating-input-wrapper { position: relative; margin-bottom: 1.5rem; }
+        .floating-input { width: 100%; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; font-size: 1rem; outline: none; transition: border-color 0.3s; }
+        .floating-input:focus { border-color: #5A0B00; border-width: 2px; }
+        .floating-label { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); background: white; padding: 0 4px; color: #9ca3af; transition: all 0.3s; pointer-events: none; }
+        input:focus + label, input:not(:placeholder-shown) + label { top: -10px; left: 12px; font-size: 12px; color: #5A0B00; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center py-12 px-4">
+    <div class="max-w-md w-full">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center space-x-2 mb-4">
+                <div class="w-10 h-10 bg-gradient-to-r from-brand-maroon to-brand-deep-red rounded-lg flex items-center justify-center">
+                    <i class="fas fa-search text-white text-lg"></i>
+                </div>
+                <span class="text-2xl font-bold gradient-text">RESHIRE</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900">Create your account</h2>
+            <p class="text-gray-600 mt-2">Start finding top talent for your startup</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="floating-input-wrapper">
+                    <input type="text" id="companyName" class="floating-input" placeholder=" " required>
+                    <label for="companyName" class="floating-label">Company Name</label>
+                </div>
+                <div class="floating-input-wrapper">
+                    <input type="email" id="email" class="floating-input" placeholder=" " required>
+                    <label for="email" class="floating-label">Work Email</label>
+                </div>
+                <div class="floating-input-wrapper">
+                    <input type="password" id="password" class="floating-input" placeholder=" " minlength="8" required>
+                    <label for="password" class="floating-label">Password</label>
+                    <span class="password-toggle" onclick="togglePassword()"><i class="far fa-eye text-gray-500"></i></span>
+                </div>
+                <div class="floating-input-wrapper">
+                    <input type="password" id="confirmPassword" class="floating-input" placeholder=" " required>
+                    <label for="confirmPassword" class="floating-label">Confirm Password</label>
+                    <span class="password-toggle" onclick="togglePassword()"><i class="far fa-eye text-gray-500"></i></span>
+                </div>
+                <div class="mb-6">
+                    <label class="flex items-start">
+                        <input type="checkbox" class="mt-1 rounded border-gray-300 text-brand-maroon focus:ring-brand-maroon" required>
+                        <span class="ml-2 text-sm text-gray-600">
+                            I agree to the <a href="#" class="text-brand-maroon hover:underline">Terms of Service</a> and <a href="#" class="text-brand-maroon hover:underline">Privacy Policy</a>
+                        </span>
+                    </label>
+                </div>
+                <button type="submit" class="w-full gradient-bg text-white py-3 rounded-xl font-semibold hover:opacity-90 transition mb-4">Create Account</button>
+                <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-300"></div></div>
+                    <div class="relative flex justify-center text-sm"><span class="px-4 bg-white text-gray-500">Or sign up with</span></div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <button type="button" class="flex items-center justify-center py-3 border border-gray-300 rounded-xl hover:bg-gray-50 transition">
+                        <i class="fab fa-google text-red-500 mr-2"></i><span>Google</span>
+                    </button>
+                    <button type="button" class="flex items-center justify-center py-3 border border-gray-300 rounded-xl hover:bg-gray-50 transition">
+                        <i class="fab fa-microsoft text-blue-600 mr-2"></i><span>Microsoft</span>
+                    </button>
+                </div>
+                <p class="text-center mt-6 text-gray-600">
+                    Already have an account? <a href="login.html" class="text-brand-maroon font-semibold hover:underline">Sign in</a>
+                </p>
+            </form>
+        </div>
+        <div class="text-center mt-8">
+            <a href="../index.html" class="text-gray-600 hover:text-brand-maroon transition">
+                <i class="fas fa-arrow-left mr-2"></i> Back to home
+            </a>
+        </div>
+    </div>
+    <div id="toastContainer"></div>
+    <script src="../assets/js/auth.js"></script>
+</body>
+</html>

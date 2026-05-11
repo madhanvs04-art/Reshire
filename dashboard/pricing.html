@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscriptions - RESHIRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        'brand-maroon': '#5A0B00',
+                        'brand-deep-red': '#A61C00',
+                        'brand-brown-red': '#7A1A0C',
+                        'brand-dark-text': '#111111',
+                        'brand-accent-red': '#C62828',
+                        'brand-light-gray': '#F5F5F5',
+                        'brand-border-gray': '#E5E7EB',
+                        'brand-maroon-hover': '#8B1E10',
+                        'sidebar-bg': '#5A0B00',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-gray-100 admin-body">
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 sidebar-gradient text-white transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-50">
+        <div class="p-6 border-b border-red-900/30">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-r from-brand-maroon to-brand-deep-red rounded-lg flex items-center justify-center"><i class="fas fa-search text-white text-lg"></i></div>
+                <span class="text-xl font-bold">RESHIRE</span>
+            </div>
+        </div>
+        <nav class="p-4 space-y-2">
+            <a href="dashboard.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-home w-5"></i><span>Dashboard</span></a>
+            <a href="candidates.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-users w-5"></i><span>Search Candidates</span></a>
+            <a href="#" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-bookmark w-5"></i><span>Saved Resumes</span></a>
+            <a href="pricing.html" class="sidebar-link active flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-credit-card w-5"></i><span>Subscriptions</span></a>
+            <a href="#" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-chart-bar w-5"></i><span>Analytics</span></a>
+            <a href="#" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-cog w-5"></i><span>Settings</span></a>
+        </nav>
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-red-900/30">
+            <button onclick="logout()" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-red-600 transition w-full text-left"><i class="fas fa-sign-out-alt w-5"></i><span>Logout</span></button>
+        </div>
+    </aside>
+
+    <div class="md:ml-64 flex flex-col min-h-screen">
+        <header class="bg-white shadow-sm sticky top-0 z-40">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSidebar()" class="md:hidden text-brand-dark-text"><i class="fas fa-bars text-xl"></i></button>
+                    <h1 class="text-2xl font-bold text-brand-dark-text">Subscription Plans</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-600 hover:text-brand-maroon"><i class="fas fa-bell text-xl"></i><span class="absolute top-0 right-0 w-2 h-2 bg-brand-accent-red rounded-full"></span></button>
+                    <div class="flex items-center space-x-3 cursor-pointer">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" class="w-10 h-10 rounded-full border-2 border-brand-maroon">
+                        <div class="hidden md:block"><div class="font-semibold text-brand-dark-text">John Doe</div><div class="text-sm text-gray-500">HR Manager</div></div>
+                        <i class="fas fa-chevron-down text-gray-500 text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6">
+            <div class="bg-gradient-to-r from-brand-maroon to-brand-deep-red text-white rounded-2xl p-8 mb-8">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Current Plan: <span id="currentPlan">Pro</span></h2>
+                        <p class="text-gray-200 mb-4">Your next billing date is <span id="billingDate">June 15, 2024</span></p>
+                        <span class="px-4 py-2 bg-white bg-opacity-20 rounded-full text-sm">Active</span>
+                    </div>
+                    <button class="mt-4 md:mt-0 px-6 py-3 bg-white text-brand-maroon rounded-xl font-semibold hover:bg-gray-100 transition">Manage Subscription</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="plan-card p-8">
+                    <h3 class="text-xl font-bold mb-2 text-brand-dark-text">Starter</h3>
+                    <p class="text-gray-600 mb-6">For early-stage startups</p>
+                    <div class="mb-6"><span class="text-4xl font-bold text-brand-maroon">₹2,999</span><span class="text-gray-600">/month</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-brand-maroon mr-3"></i> 100 resume searches/month</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-maroon mr-3"></i> Basic AI matching</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-maroon mr-3"></i> Email support</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-maroon mr-3"></i> 5 saved candidates</li>
+                    </ul>
+                    <button onclick="subscribe('starter')" class="w-full border-2 border-brand-maroon text-brand-maroon py-3 rounded-xl font-semibold hover:bg-brand-maroon hover:text-white transition">Choose Plan</button>
+                </div>
+
+                <div class="plan-card featured p-8 transform scale-105 relative">
+                    <div class="absolute top-0 right-0 bg-brand-maroon text-white px-4 py-1 rounded-bl-lg rounded-tr-2xl text-sm font-bold">CURRENT PLAN</div>
+                    <h3 class="text-xl font-bold mb-2 text-brand-dark-text">Pro</h3>
+                    <p class="text-gray-600 mb-6">For growing teams</p>
+                    <div class="mb-6"><span class="text-4xl font-bold text-brand-deep-red">₹7,999</span><span class="text-gray-600">/month</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-brand-deep-red mr-3"></i> Unlimited searches</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-deep-red mr-3"></i> Advanced AI matching</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-deep-red mr-3"></i> Voice search</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-deep-red mr-3"></i> Priority support</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-deep-red mr-3"></i> 500 saved candidates</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-deep-red mr-3"></i> Analytics</li>
+                    </ul>
+                    <button class="w-full gradient-bg text-white py-3 rounded-xl font-semibold hover:opacity-90 transition" disabled>Current Plan</button>
+                </div>
+
+                <div class="plan-card p-8">
+                    <h3 class="text-xl font-bold mb-2 text-brand-dark-text">Enterprise</h3>
+                    <p class="text-gray-600 mb-6">For large organizations</p>
+                    <div class="mb-6"><span class="text-4xl font-bold text-brand-maroon">₹24,999</span><span class="text-gray-600">/month</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-brand-maroon mr-3"></i> Everything in Pro</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-maroon mr-3"></i> Custom integrations</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-maroon mr-3"></i> Dedicated manager</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-maroon mr-3"></i> Unlimited everything</li>
+                    </ul>
+                    <button onclick="subscribe('enterprise')" class="w-full border-2 border-brand-maroon text-brand-maroon py-3 rounded-xl font-semibold hover:bg-brand-maroon hover:text-white transition">Contact Sales</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 border border-brand-border-gray">
+                <h3 class="text-xl font-bold mb-6 text-brand-dark-text">Billing History</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full data-table">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-3 px-2">Date</th>
+                                <th class="text-left py-3 px-2">Description</th>
+                                <th class="text-left py-3 px-2">Amount</th>
+                                <th class="text-left py-3 px-2">Status</th>
+                                <th class="text-left py-3 px-2">Invoice</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="py-3 px-2">May 15, 2024</td>
+                                <td class="py-3 px-2">Pro Plan - Monthly</td>
+                                <td class="py-3 px-2 font-semibold">₹7,999</td>
+                                <td class="py-3 px-2"><span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Paid</span></td>
+                                <td class="py-3 px-2"><button class="text-brand-maroon hover:underline"><i class="fas fa-download mr-1"></i> Download</button></td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="py-3 px-2">Apr 15, 2024</td>
+                                <td class="py-3 px-2">Pro Plan - Monthly</td>
+                                <td class="py-3 px-2 font-semibold">₹7,999</td>
+                                <td class="py-3 px-2"><span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Paid</span></td>
+                                <td class="py-3 px-2"><button class="text-brand-maroon hover:underline"><i class="fas fa-download mr-1"></i> Download</button></td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="py-3 px-2">Mar 15, 2024</td>
+                                <td class="py-3 px-2">Pro Plan - Monthly</td>
+                                <td class="py-3 px-2 font-semibold">₹7,999</td>
+                                <td class="py-3 px-2"><span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Paid</span></td>
+                                <td class="py-3 px-2"><button class="text-brand-maroon hover:underline"><i class="fas fa-download mr-1"></i> Download</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden md:hidden"></div>
+    <script src="../assets/js/dashboard.js"></script>
+    <script>
+        function subscribe(plan) {
+            if (plan === 'enterprise') {
+                showToast('Our sales team will contact you shortly!', 'info');
+                return;
+            }
+            const options = {
+                key: 'rzp_test_xxxxxxxxxxxxx',
+                amount: plan === 'starter' ? 299900 : 799900,
+                currency: 'INR',
+                name: 'RESHIRE',
+                description: plan.toUpperCase() + ' Plan Subscription',
+                image: 'https://reshire.ai/logo.png',
+                handler: function(response) { showToast('Payment successful! Plan activated.', 'success'); setTimeout(() => window.location.reload(), 2000); },
+                prefill: { name: '', email: '', contact: '' },
+                theme: { color: '#5A0B00' }
+            };
+            if (typeof Razorpay !== 'undefined') {
+                new Razorpay(options).open();
+            } else {
+                showToast('Payment gateway loading...', 'info');
+            }
+        }
+    </script>
+</body>
+</html>

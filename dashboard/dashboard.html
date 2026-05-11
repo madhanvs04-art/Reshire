@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RESHIRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        'brand-maroon': '#5A0B00',
+                        'brand-deep-red': '#A61C00',
+                        'brand-brown-red': '#7A1A0C',
+                        'brand-dark-text': '#111111',
+                        'brand-accent-red': '#C62828',
+                        'brand-light-gray': '#F5F5F5',
+                        'brand-border-gray': '#E5E7EB',
+                        'brand-maroon-hover': '#8B1E10',
+                        'sidebar-bg': '#5A0B00',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-gray-100 admin-body">
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 sidebar-gradient text-white transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-50">
+        <div class="p-6 border-b border-red-900/30">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-r from-brand-maroon to-brand-deep-red rounded-lg flex items-center justify-center">
+                    <i class="fas fa-search text-white text-lg"></i>
+                </div>
+                <span class="text-xl font-bold">RESHIRE</span>
+            </div>
+        </div>
+        <nav class="p-4 space-y-2">
+            <a href="dashboard.html" class="sidebar-link active flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-home w-5"></i><span>Dashboard</span></a>
+            <a href="candidates.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-users w-5"></i><span>Search Candidates</span></a>
+            <a href="#" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-bookmark w-5"></i><span>Saved Resumes</span></a>
+            <a href="pricing.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-credit-card w-5"></i><span>Subscriptions</span></a>
+            <a href="#" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-chart-bar w-5"></i><span>Analytics</span></a>
+            <a href="#" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-white/10 transition"><i class="fas fa-cog w-5"></i><span>Settings</span></a>
+        </nav>
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-red-900/30">
+            <button onclick="logout()" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-red-600 transition w-full text-left"><i class="fas fa-sign-out-alt w-5"></i><span>Logout</span></button>
+        </div>
+    </aside>
+
+    <div class="md:ml-64 flex flex-col min-h-screen">
+        <header class="bg-white shadow-sm sticky top-0 z-40">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSidebar()" class="md:hidden text-brand-dark-text"><i class="fas fa-bars text-xl"></i></button>
+                    <h1 class="text-2xl font-bold text-brand-dark-text">Dashboard</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-600 hover:text-brand-maroon"><i class="fas fa-bell text-xl"></i><span class="absolute top-0 right-0 w-2 h-2 bg-brand-accent-red rounded-full"></span></button>
+                    <div class="flex items-center space-x-3 cursor-pointer">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" class="w-10 h-10 rounded-full border-2 border-brand-maroon">
+                        <div class="hidden md:block"><div class="font-semibold text-brand-dark-text">John Doe</div><div class="text-sm text-gray-500">HR Manager</div></div>
+                        <i class="fas fa-chevron-down text-gray-500 text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6">
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-8 border border-brand-border-gray">
+                <h2 class="text-xl font-bold mb-4 flex items-center"><i class="fas fa-robot text-brand-deep-red mr-2"></i> AI-Powered Candidate Search</h2>
+                <div class="flex gap-4 mb-4">
+                    <div class="flex-1 relative">
+                        <input type="text" id="aiSearch" placeholder="Describe the candidate you're looking for..." autocomplete="off" class="w-full pl-12 pr-4 py-4 border-2 border-brand-border-gray rounded-xl focus:border-brand-deep-red focus:ring-2 focus:ring-brand-maroon focus:ring-opacity-20 transition">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <button onclick="voiceSearch()" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-brand-maroon hover:text-brand-deep-red"><i class="fas fa-microphone text-xl"></i></button>
+                    </div>
+                    <button onclick="performSearch()" class="btn-primary px-8 py-4 rounded-xl font-semibold">Search Candidates</button>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <span class="text-sm text-gray-500">Quick filters:</span>
+                    <button class="px-4 py-2 bg-brand-light-gray rounded-full text-sm hover:bg-brand-maroon hover:text-white transition">Skills</button>
+                    <button class="px-4 py-2 bg-brand-light-gray rounded-full text-sm hover:bg-brand-maroon hover:text-white transition">Experience</button>
+                    <button class="px-4 py-2 bg-brand-light-gray rounded-full text-sm hover:bg-brand-maroon hover:text-white transition">Location</button>
+                    <button class="px-4 py-2 bg-brand-light-gray rounded-full text-sm hover:bg-brand-maroon hover:text-white transition">Education</button>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <h3 class="text-lg font-bold mb-4">Recent Searches</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow hover:shadow-md transition cursor-pointer border border-brand-border-gray">
+                        <div class="flex items-start justify-between"><div class="flex items-center space-x-2"><i class="fas fa-clock text-gray-400"></i><span class="text-sm font-medium">Fullstack Developer</span></div><span class="text-xs text-gray-500">2 hours ago</span></div>
+                        <p class="text-sm text-gray-600 mt-2">React, Node.js, 3+ years, Mumbai</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow hover:shadow-md transition cursor-pointer border border-brand-border-gray">
+                        <div class="flex items-start justify-between"><div class="flex items-center space-x-2"><i class="fas fa-clock text-gray-400"></i><span class="text-sm font-medium">Data Scientist</span></div><span class="text-xs text-gray-500">Yesterday</span></div>
+                        <p class="text-sm text-gray-600 mt-2">Python, ML, 5+ years, Remote</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow hover:shadow-md transition cursor-pointer border border-brand-border-gray">
+                        <div class="flex items-start justify-between"><div class="flex items-center space-x-2"><i class="fas fa-clock text-gray-400"></i><span class="text-sm font-medium">Product Manager</span></div><span class="text-xs text-gray-500">3 days ago</span></div>
+                        <p class="text-sm text-gray-600 mt-2">SaaS, B2B, 4+ years, Bangalore</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center"><i class="fas fa-search text-blue-600 text-xl"></i></div>
+                        <span class="text-sm text-green-500 font-semibold">+12%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-dark-text">1,245</h3>
+                    <p class="text-gray-500">Total Searches</p>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center"><i class="fas fa-user-check text-green-600 text-xl"></i></div>
+                        <span class="text-sm text-green-500 font-semibold">+8%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-dark-text">87</h3>
+                    <p class="text-gray-500">Candidates Shortlisted</p>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center"><i class="fas fa-calendar-check text-purple-600 text-xl"></i></div>
+                        <span class="text-sm text-green-500 font-semibold">+5%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-dark-text">23</h3>
+                    <p class="text-gray-500">Interviews Scheduled</p>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center"><i class="fas fa-star text-yellow-600 text-xl"></i></div>
+                        <span class="text-sm text-green-500 font-semibold">+15%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-dark-text">94%</h3>
+                    <p class="text-gray-500">Avg. Match Score</p>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-white rounded-2xl shadow-lg p-6 border border-brand-border-gray">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold text-brand-dark-text">Recent Activity</h3>
+                    <a href="candidates.html" class="text-brand-deep-red hover:underline">View all</a>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 border border-gray-100 rounded-xl hover:bg-gray-50 transition">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Candidate" class="w-12 h-12 rounded-full mr-4 border-2 border-brand-maroon">
+                        <div class="flex-1"><div class="flex items-center justify-between"><h4 class="font-semibold text-brand-dark-text">Sarah Johnson</h4><span class="text-sm text-gray-500">2 hours ago</span></div>
+                        <p class="text-sm text-gray-600">Senior Fullstack Developer • 92% Match</p></div>
+                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">New Match</span>
+                    </div>
+                    <div class="flex items-center p-4 border border-gray-100 rounded-xl hover:bg-gray-50 transition">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Candidate" class="w-12 h-12 rounded-full mr-4 border-2 border-brand-maroon">
+                        <div class="flex-1"><div class="flex items-center justify-between"><h4 class="font-semibold text-brand-dark-text">Michael Chen</h4><span class="text-sm text-gray-500">5 hours ago</span></div>
+                        <p class="text-sm text-gray-600">Data Scientist • 88% Match</p></div>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">Shortlisted</span>
+                    </div>
+                    <div class="flex items-center p-4 border border-gray-100 rounded-xl hover:bg-gray-50 transition">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Candidate" class="w-12 h-12 rounded-full mr-4 border-2 border-brand-maroon">
+                        <div class="flex-1"><div class="flex items-center justify-between"><h4 class="font-semibold text-brand-dark-text">Emily Zhang</h4><span class="text-sm text-gray-500">1 day ago</span></div>
+                        <p class="text-sm text-gray-600">Product Manager • 95% Match</p></div>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">Interviewed</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden md:hidden"></div>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>
